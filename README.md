@@ -9,7 +9,8 @@ Prototipe **Sistem Deteksi dan Pencegahan Intrusi Berbasis AI secara *End-to-End
 > - Moh. Zammil Rosi (`25.55.1781`)
 > - Suharto (`25.55.1829`)
 >
-> **Video Demonstrasi Sistem (Unlisted YouTube):** `https://youtu.be/[ISI_LINK_VIDEO_DEMO_ANDA]`
+> **Video Demonstrasi Sistem :** https://youtu.be/yqWVZjzqbUI?si=NWMHjUYyY3aF4I5E
+> 
 
 ---
 
