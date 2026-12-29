@@ -1,0 +1,45 @@
+# Declarative SOAR & SIEM Correlation Playbook
+# End-to-End AI Security System (v2.0 Release)
+system:
+  version: "2.0-release"
+  compliance: "UU PDP No. 27 Tahun 2022"
+
+ai_inference:
+  model_path: "artifacts/ids_model.onnx"
+  scaler_path: "artifacts/scaler.pkl"
+  shap_helper_path: "artifacts/rf_shap_helper.pkl"
+  metadata_path: "artifacts/metadata.json"
+  xai_trigger_threshold: 0.45
+  xai_top_k: 3
+
+siem_correlation:
+  window_seconds: 60
+  tier1_escalation_hits: 5
+  mitre_mapping:
+    BruteForce:
+      tactic: "Credential Access"
+      technique_id: "T1110"
+      technique_name: "Brute Force"
+    PortScan:
+      tactic: "Discovery"
+      technique_id: "T1046"
+      technique_name: "Network Service Discovery"
+    DDoS:
+      tactic: "Impact"
+      technique_id: "T1498"
+      technique_name: "Network Denial of Service"
+    Benign:
+      tactic: "None"
+      technique_id: "N/A"
+      technique_name: "Normal Traffic"
+
+soar_response:
+  thresholds:
+    tier1_log_min: 0.50
+    tier2_hitl_min: 0.80
+    tier3_autoblock_min: 0.93
+  default_block_ttl_seconds: 900
+  whitelist_ips:
+    - "127.0.0.1"
+    - "10.0.0.1"
+    - "192.168.10.1"

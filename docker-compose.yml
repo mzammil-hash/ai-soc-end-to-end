@@ -1,0 +1,120 @@
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: aisoc-redis
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    networks:
+      - aisoc-net
+
+  model-trainer:
+    build: .
+    container_name: aisoc-trainer
+    command: ["python", "scripts/train_and_benchmark.py"]
+    volumes:
+      - ./artifacts:/app/artifacts
+      - ./data:/app/data
+      - ./docs/figures:/app/docs/figures
+    networks:
+      - aisoc-net
+
+  ai-engine:
+    build: .
+    container_name: aisoc-ai-engine
+    command: ["uvicorn", "src.ai_service:app", "--host", "0.0.0.0", "--port", "8000"]
+    env_file:
+      - .env
+    environment:
+      - POLICY_PATH=playbooks/soar_policy.yaml
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./artifacts:/app/artifacts
+      - ./playbooks:/app/playbooks
+    depends_on:
+      model-trainer:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - aisoc-net
+
+  soar-engine:
+    build: .
+    container_name: aisoc-soar-engine
+    command: ["uvicorn", "src.soar_service:app", "--host", "0.0.0.0", "--port", "8001"]
+    env_file:
+      - .env
+    environment:
+      - POLICY_PATH=playbooks/soar_policy.yaml
+      - SIEM_DB_PATH=/app/data/siem_alerts.db
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./data:/app/data
+      - ./playbooks:/app/playbooks
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8001/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - aisoc-net
+
+  pipeline-worker:
+    build: .
+    container_name: aisoc-pipeline-worker
+    command: ["python", "-u", "src/pipeline_worker.py"]
+    env_file:
+      - .env
+    environment:
+      - POLICY_PATH=playbooks/soar_policy.yaml
+      - SIEM_DB_PATH=/app/data/siem_alerts.db
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - AI_SERVICE_URL=http://ai-engine:8000
+      - SOAR_SERVICE_URL=http://soar-engine:8001
+    volumes:
+      - ./data:/app/data
+      - ./playbooks:/app/playbooks
+    depends_on:
+      redis:
+        condition: service_healthy
+      ai-engine:
+        condition: service_healthy
+      soar-engine:
+        condition: service_healthy
+    networks:
+      - aisoc-net
+
+  siem-dashboard:
+    build: .
+    container_name: aisoc-siem-dashboard
+    command: ["streamlit", "run", "src/siem_dashboard.py", "--server.port=8501", "--server.address=0.0.0.0", "--server.headless=true"]
+    env_file:
+      - .env
+    environment:
+      - SIEM_DB_PATH=/app/data/siem_alerts.db
+      - SOAR_SERVICE_URL=http://soar-engine:8001
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      - soar-engine
+      - pipeline-worker
+    networks:
+      - aisoc-net
+
+networks:
+  aisoc-net:
+    driver: bridge

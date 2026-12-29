@@ -1,0 +1,103 @@
+{
+  "total_eval_flows": 200,
+  "thresholds": {
+    "0.50": {
+      "TP": 118,
+      "FP": 1,
+      "TN": 79,
+      "FN": 2,
+      "precision": 0.9916,
+      "recall": 0.9833,
+      "f1_score": 0.9874,
+      "fpr": 0.0125,
+      "mttd_mean_ms": 274.48,
+      "mttd_p95_ms": 842.3,
+      "mttr_mean_ms": 284.05,
+      "mttr_p95_ms": 851.65,
+      "soar_overhead_ms": 9.58,
+      "onnx_mean_ms": 0.79,
+      "treeshap_mean_ms": 5.63
+    },
+    "0.65": {
+      "TP": 113,
+      "FP": 0,
+      "TN": 80,
+      "FN": 7,
+      "precision": 1.0,
+      "recall": 0.9417,
+      "f1_score": 0.97,
+      "fpr": 0.0,
+      "mttd_mean_ms": 250.0,
+      "mttd_p95_ms": 829.79,
+      "mttr_mean_ms": 259.23,
+      "mttr_p95_ms": 842.34,
+      "soar_overhead_ms": 9.23,
+      "onnx_mean_ms": 0.794,
+      "treeshap_mean_ms": 5.519
+    }
+  },
+  "roc_auc": 0.9997,
+  "pr_ap": 0.9998,
+  "slow_rate_evasion": {
+    "n": 20,
+    "score_min": 0.4356,
+    "score_mean": 0.7467,
+    "score_max": 0.9025,
+    "score_std": 0.1596,
+    "soar_tier_distribution": {
+      "BENIGN_IGNORED": 2,
+      "TIER_1_LOG_ENRICH": 4,
+      "TIER_2_CORRELATED_HITL": 2,
+      "TIER_2_HITL_ESCALATION": 12
+    }
+  },
+  "siem_mitre_distribution": {
+    "T1046": 30,
+    "T1110": 61,
+    "T1498": 30
+  },
+  "soar_tier_distribution_all": {
+    "TIER_3_AUTO_CONTAINMENT": 101,
+    "BENIGN_IGNORED": 81,
+    "TIER_2_HITL_ESCALATION": 12,
+    "TIER_1_LOG_ENRICH": 5,
+    "TIER_2_CORRELATED_HITL": 2,
+    "WHITELIST_PROTECTED": 1
+  },
+  "risk_controls": {
+    "whitelist_test_tier": "WHITELIST_PROTECTED",
+    "whitelist_test_action": "BLOCK_PREVENTED_BY_WHITELIST(hmac_a59eb679c1f7d0f9b9d2)",
+    "rollback_executed_count": 1,
+    "rollback_latest_record": {
+      "rolled_back_at": "2026-12-27T15:40:37.936661+00:00",
+      "src_ip_pseudonym": "hmac_c9edddd334233a63f3a7",
+      "alert_id": "8e00400d-4264-4912-9290-c262c9102a01",
+      "ttl_seconds": 3,
+      "status": "AUTO_ROLLBACK_EXECUTED"
+    },
+    "pending_hitl_queue_count": 14,
+    "pii_ip_leak_detected": false
+  },
+  "ablation_benchmark": {
+    "n_runs": 500,
+    "sklearn_native_ms": {
+      "mean": 60.3326,
+      "p50": 57.0816,
+      "p95": 94.5653,
+      "p99": 114.966
+    },
+    "onnx_runtime_ms": {
+      "mean": 0.2066,
+      "p50": 0.1743,
+      "p95": 0.2431,
+      "p99": 1.1202
+    },
+    "onnx_plus_treeshap_ms": {
+      "mean": 6.6088,
+      "p50": 5.683,
+      "p95": 13.4902,
+      "p99": 18.205
+    },
+    "speedup_onnx_vs_sklearn": 292.06
+  }
+}

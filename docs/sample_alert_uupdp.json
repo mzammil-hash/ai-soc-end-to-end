@@ -1,0 +1,55 @@
+{
+  "alert_id": "8e00400d-4264-4912-9290-c262c9102a01",
+  "timestamp_sent": "2026-12-27T15:40:33.594641+00:00",
+  "timestamp_detected": "2026-12-27T15:40:34.698371+00:00",
+  "timestamp_responded": "2026-12-27T15:40:34.709979+00:00",
+  "privacy_compliance": {
+    "uu_pdp_anonymized": true,
+    "src_ip_pseudonym": "hmac_c9edddd334233a63f3a7"
+  },
+  "network_context": {
+    "dst_port": 22,
+    "protocol": "TCP"
+  },
+  "ai_inference": {
+    "model_version": "rf-onnx-v2.0",
+    "onnx_latency_ms": 0.7019,
+    "xai_latency_ms": 6.56,
+    "inference_latency_ms": 7.2618,
+    "threat_score": 0.999,
+    "predicted_label": "BruteForce",
+    "xai_top_features": [
+      {
+        "feature": "syn_flag_count",
+        "value": 20.0,
+        "shap_contribution": 0.2017
+      },
+      {
+        "feature": "rst_flag_count",
+        "value": 6.0,
+        "shap_contribution": 0.1861
+      },
+      {
+        "feature": "dst_port",
+        "value": 22.0,
+        "shap_contribution": 0.0803
+      }
+    ]
+  },
+  "siem_correlation": {
+    "window_seconds": 60,
+    "tier1_hits_in_window": 0,
+    "correlated_escalation": false
+  },
+  "mitre_attack": {
+    "tactic": "Credential Access",
+    "technique_id": "T1110",
+    "technique_name": "Brute Force"
+  },
+  "soar_action": {
+    "tier": "TIER_3_AUTO_CONTAINMENT",
+    "action_taken": "FIREWALL_BLOCK_APPLIED(hmac_c9edddd334233a63f3a7)",
+    "hitl_required": false,
+    "rollback_ttl_seconds": 3
+  }
+}
